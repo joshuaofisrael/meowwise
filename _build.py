@@ -13,7 +13,13 @@ SITE_NAME = "MeowWise"
 LEGAL = "Joshua Israel Ventures LLC"
 EMAIL = "joshuaofisrael@gmail.com"
 INDEXNOW_KEY = "fbe2e797c1db901fb91646b40e01856f"
-GA4_ID = "G-R5TMVXKZHJ"   # GA4, loaded only after consent
+GA4_ID = "G-R5TMVXKZHJ"   # GA4. gtag.js loads on every page (Consent Mode v2, advanced).
+# ISO 3166-1 alpha-2. EU 27, then the rest of the EEA (IS, LI, NO), then GB and CH.
+# The region default (analytics denied) is emitted before the non-region default.
+_EU = ("AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE")
+_EEA_EXTRA = ("IS", "LI", "NO")
+CONSENT_REGION = _EU + _EEA_EXTRA + ("GB", "CH")
+assert len(_EU) == 27 and len(set(CONSENT_REGION)) == 32
 CF_BEACON_TOKEN = "9ee8d6c8b58a46269869669b5c00c42c"      # Cloudflare Web Analytics token; empty = beacon omitted
 GSC_TOKEN = "n-CT2j0L2EDabM9k0DipiKhgW2O-dqoDbQyRCSWqCc4"            # Google Search Console verification token; empty = tag omitted
 TODAY = "2026-11-20"
@@ -265,6 +271,44 @@ def insert_mid_related(body, block):
     return body[:pos] + block + "\n" + body[pos:]
 
 
+def ga_head():
+    """Unconditional gtag.js plus Consent Mode v2 defaults. Stored Reject is applied before config."""
+    if not GA4_ID:
+        return ""
+    region = ",".join("'" + c + "'" for c in CONSENT_REGION)
+    return (
+        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        f"gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:[{region}],wait_for_update:500}});"
+        "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});"
+        "(function(){var v=null;try{v=localStorage.getItem('mtm-analytics-consent')}catch(e){}"
+        "if(v==='denied')gtag('consent','update',{analytics_storage:'denied'});"
+        "else if(v==='granted')gtag('consent','update',{analytics_storage:'granted'});})();"
+        f"gtag('js',new Date());gtag('config','{GA4_ID}');</script>\n"
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>'
+    )
+
+
+def ga_banner():
+    """Cookie banner. Accept and Reject update consent and store mtm-analytics-consent. Ads storage is never granted."""
+    if not GA4_ID:
+        return ""
+    return (
+        "<style>#mtm-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:999;max-width:560px;margin:0 auto;background:#fff;color:#222;border:2px solid #333;border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px rgba(0,0,0,.2);font-size:15px;line-height:1.4}"
+        "#mtm-consent p{margin:0 0 8px}#mtm-consent button{font:inherit;padding:8px 14px;margin-right:8px;border-radius:8px;border:2px solid #333;cursor:pointer;background:#fff;color:#222}#mtm-consent .acc{background:#333;color:#fff}</style>"
+        "<script>(function(){var K='mtm-analytics-consent';"
+        "function close(){var b=document.getElementById('mtm-consent');if(b)b.remove();}"
+        "function set(v){try{localStorage.setItem(K,v)}catch(e){}close();"
+        "if(v==='granted'){gtag('consent','update',{analytics_storage:'granted'});}"
+        "else{gtag('consent','update',{analytics_storage:'denied'});"
+        "document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){document.cookie=n+'=;Max-Age=0;path=/;domain=.'+location.hostname.replace(/^www\\./,'');document.cookie=n+'=;Max-Age=0;path=/';}});}}"
+        "function show(){if(document.getElementById('mtm-consent'))return;var d=document.createElement('div');d.id='mtm-consent';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookie consent');"
+        "d.innerHTML='<p>We would like to use Google Analytics cookies to understand how visitors use MeowWise. Advertising cookies are explained in our <a href=\"/privacy.html\">privacy policy</a>.</p><button type=\"button\" class=\"acc\">Accept</button><button type=\"button\" class=\"rej\">Reject</button>';"
+        "d.querySelector('.acc').onclick=function(){set('granted')};d.querySelector('.rej').onclick=function(){set('denied')};document.body.appendChild(d);}"
+        "var v=null;try{v=localStorage.getItem(K)}catch(e){}if(v!=='granted'&&v!=='denied')show();"
+        "document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-consent-open]');if(t){e.preventDefault();show();}});})();</script>"
+    )
+
+
 def render(p, pages_by_slug, blog_posts):
     slug = p["slug"]
     prefix = "../" * slug.count("/")
@@ -364,8 +408,11 @@ def render(p, pages_by_slug, blog_posts):
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
 
-    head = ['<!doctype html><html lang="en"><head><meta charset="utf-8">',
-            '<meta name="viewport" content="width=device-width,initial-scale=1">']
+    head = ['<!doctype html><html lang="en"><head><meta charset="utf-8">']
+    gh = ga_head()
+    if gh:
+        head.append(gh)
+    head.append('<meta name="viewport" content="width=device-width,initial-scale=1">')
     if GSC_TOKEN and typ == "home":
         head.append(f'<meta name="google-site-verification" content="{GSC_TOKEN}">')
     head.append(f"<title>{html.escape(title)}</title>")
@@ -437,21 +484,7 @@ def render(p, pages_by_slug, blog_posts):
     if CF_BEACON_TOKEN:
         beacon = ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
                   f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script><!-- End Cloudflare Web Analytics -->")
-    consent = ""
-    if GA4_ID:
-        consent = ("<style>#mtm-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:999;max-width:560px;margin:0 auto;background:#fff;color:#222;border:2px solid #333;border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px rgba(0,0,0,.2);font-size:15px;line-height:1.4}"
-                   "#mtm-consent p{margin:0 0 8px}#mtm-consent button{font:inherit;padding:8px 14px;margin-right:8px;border-radius:8px;border:2px solid #333;cursor:pointer;background:#fff;color:#222}#mtm-consent .acc{background:#333;color:#fff}</style>"
-                   "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-                   "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
-                   f"(function(){{var K='mtm-analytics-consent',ID='{GA4_ID}',L=0;"
-                   "function load(){if(L)return;L=1;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',ID);}"
-                   "function close(){var b=document.getElementById('mtm-consent');if(b)b.remove();}"
-                   "function set(v){try{localStorage.setItem(K,v)}catch(e){}close();if(v==='granted')load();else{gtag('consent','update',{analytics_storage:'denied'});document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){document.cookie=n+'=;Max-Age=0;path=/;domain=.'+location.hostname.replace(/^www\\./,'');document.cookie=n+'=;Max-Age=0;path=/';}});}}"
-                   "function show(){if(document.getElementById('mtm-consent'))return;var d=document.createElement('div');d.id='mtm-consent';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookie consent');"
-                   "d.innerHTML='<p>We would like to use Google Analytics cookies to understand how visitors use MeowWise. Advertising cookies are explained in our <a href=\"/privacy.html\">privacy policy</a>.</p><button type=\"button\" class=\"acc\">Accept</button><button type=\"button\" class=\"rej\">Reject</button>';"
-                   "d.querySelector('.acc').onclick=function(){set('granted')};d.querySelector('.rej').onclick=function(){set('denied')};document.body.appendChild(d);}"
-                   "var v=null;try{v=localStorage.getItem(K)}catch(e){}if(v==='granted')load();else if(v!=='denied')show();"
-                   "document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-consent-open]');if(t){e.preventDefault();show();}});})();</script>")
+    consent = ga_banner()
     out = "\n".join(head) + "\n" + header + "\n" + "\n".join(main) + "\n" + footer + consent + beacon + "</body></html>\n"
     if slug != "404.html":
         out = fix_links(out, prefix)
