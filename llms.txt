@@ -15,6 +15,9 @@ The content is general education, not veterinary advice.
 - [Senior cat care](https://meowwise.com/senior-cats.html): Cats are senior from age 10. How often older cats should see the vet, the diseases to watch for (kidney disease, hyperthyroidism, arthritis, diabetes) and simple home changes.
 - [Cat myths vs facts](https://meowwise.com/myths.html): Twelve common cat myths checked against veterinary and peer reviewed sources: milk, purring, color vision, always landing on their feet, one litter before spaying, pregnancy and cats, indoor vaccines, lilies, vegan diets and more.
 - [Cat glossary](https://meowwise.com/glossary.html): Plain English definitions of cat terms vets and breeders use: AAFCO statement, body condition score, CKD, FeLV, HCM, obligate carnivore, PKD, queen, taurine and more.
+- [Carrier training](https://meowwise.com/carrier-training.html): How to teach a cat to walk into a carrier, what a 2018 study found after six weeks of training, and what to do on the morning of a visit if you never got that far.
+- [Grooming a cat](https://meowwise.com/grooming.html): How often to brush a short coat and a long coat, how to ease a mat without scissors, when claws actually need a trim, and the signs to stop and call a vet.
+- [Settling a new cat](https://meowwise.com/settling-a-new-cat.html): A practical first fortnight with a new cat or kitten: which room to use, where to put the tray and bowls, when to open the door, and when to call a vet.
 
 ## Tools
 - [Toxic plant and household checker](https://meowwise.com/toxic-to-cats.html): Check 51 cut flowers, houseplants, garden plants, essential oils and household products for toxicity to cats. Lilies first: deadly even as pollen or vase water. (searchable table with a stable #anchor per item)
@@ -64,11 +67,11 @@ Free classroom resources (no sign up) with NGSS alignments, answer keys, a vocab
 - [Cat science vocabulary](https://meowwise.com/teachers/vocabulary.html): A free printable cat science vocabulary list for grades 3 to 12: adaptation, artificial selection, carnivore, domestication, inherited trait, taurine, vibrissae and more, in plain language.
 
 ## Optional
-- [About](https://meowwise.com/about.html): MeowWise is an independent cat information site. How our guides are researched, sourced, checked and updated.
-- [Contact](https://meowwise.com/contact.html): Contact the MeowWise team by email or with our contact form: corrections, questions about our cat guides and suggestions for new topics.
+- [About](https://meowwise.com/about.html): MeowWise is an independent cat information site. Who it is for, how a page is researched, and when we update it.
+- [Contact](https://meowwise.com/contact.html): Contact the MeowWise team about a correction, a missing source, or a cat question we should answer on the site. We cannot advise on an individual cat.
 - [Terms of Use](https://meowwise.com/terms.html): The terms for using MeowWise, a brand of Joshua Israel Ventures LLC: general information only, not veterinary advice, warranty disclaimer, liability limits and Florida law.
 - [Privacy](https://meowwise.com/privacy.html): MeowWise privacy: contact messages, analytics, and Google AdSense cookies from Google and other vendors. Opt out at adssettings.google.com.
 - [Disclaimer](https://meowwise.com/disclaimer.html): MeowWise disclaimer: general cat information only, no veterinarian client relationship, accuracy limits, and our advertising and affiliate disclosure.
-- [Editorial disclosure](https://meowwise.com/editorial-disclosure.html): How MeowWise researches cat guides, labels AI generated images, and keeps Google AdSense advertising separate from editorial content.
+- [Editorial policy](https://meowwise.com/editorial-disclosure.html): MeowWise editorial policy: how guides are researched, corrected and updated, how AI images are labelled, and how advertising stays out of the writing.
 - [Photo credits](https://meowwise.com/photo-credits.html): Every cat photo on MeowWise with its source file, photographer and license. The 14 listed photos are CC0 public domain dedications from Wikimedia Commons, and the AI generated images are labelled separately.
-- [Image policy](https://meowwise.com/image-policy/): How MeowWise labels its AI generated images and real cat photos, and where each photo caption's Source link leads.
+- [Image policy](https://meowwise.com/image-policy/): How MeowWise labels AI generated images and real cat photos, how to read a caption, and which files are public domain.
