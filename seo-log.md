@@ -186,3 +186,10 @@ Pending: Cloudflare beacon token (API token lacks Web Analytics permission), GSC
   - /blog/cat-straining-to-pee.html. Re-read Cornell's feline lower urinary tract page (page says updated October 2016) and the PubMed abstract of Taylor and colleagues, 2025 iCatCare consensus guidelines (39935081). Hospitalization is a few days to several weeks, matching Cornell. Reused images/ai-cat-vet-examination-table.webp. No new image.
   - /blog/how-often-should-a-cat-see-the-vet.html. Re-read the AAHA/AAFP life stage page, AVMA News on the 2021 AAFP senior guidelines (28 July 2021), Cornell chronic kidney disease (updated January 2025, including the 60% hypertension figure) and Cornell dental disease (updated June 2017). Reused images/ai-senior-tabby-cat-resting-on-blanket.webp. No new image.
 - Legal gate held=none. AdSense head tag, ads.txt, GA4 and the Cloudflare beacon were not changed.
+
+## 2026-12-29 — Quality pass
+- Audit: live site has substantial sourced guides, a toxic checker, teacher pages and ongoing posts. Search Console shows real query demand (814 impressions since launch) but low clicks. The niche can support higher quality, so this is an improve pass, not a delete recommendation.
+- Re-sourced and deepened weaker posts against opened primary or welfare sources: hunting gifts (International Cat Care, Cats Protection, Cecchetti 2021, Loss 2013; removed a 404 Tufts URL), sunbathing (Morris 1999 vitamin D study, Zafalon 2020 review, Merck heat stroke), headbutting (International Cat Care communication), introducing cats (International Cat Care 2025 steps plus AAFP/ISFM), whiskers (Ahl 1986 plus Cats Protection).
+- New evergreen: /blog/is-chocolate-toxic-to-cats.html (ASPCA, Merck chocolate toxicosis updated February 2026, Cornell poisons, Li 2005). Linked from nutrition, health and the blog index.
+- About and Contact now name Joshua Israel Ventures LLC on the page. Research list gained Ahl 1986, Morris 1999 and Zafalon 2020.
+- Legal gate held=none. GA4, Cloudflare beacon and empty ads.txt unchanged.
