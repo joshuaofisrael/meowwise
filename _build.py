@@ -16,7 +16,7 @@ INDEXNOW_KEY = "fbe2e797c1db901fb91646b40e01856f"
 GA4_ID = "G-R5TMVXKZHJ"   # GA4, loaded only after consent
 CF_BEACON_TOKEN = "9ee8d6c8b58a46269869669b5c00c42c"      # Cloudflare Web Analytics token; empty = beacon omitted
 GSC_TOKEN = "n-CT2j0L2EDabM9k0DipiKhgW2O-dqoDbQyRCSWqCc4"            # Google Search Console verification token; empty = tag omitted
-TODAY = "2026-11-20"
+TODAY = "2026-12-31"
 
 # Pages that show the shared emergency / poison-helpline box. The fragment is
 # rendered here so a rebuild cannot drop it. Numbers re-checked 20 Nov 2026
@@ -272,8 +272,16 @@ def render(p, pages_by_slug, blog_posts):
     title = p["title"]
     desc = p["description"]
     typ = p["type"]
-    noindex = typ in ("noindex",)
+    noindex = typ in ("noindex", "redirect")
     body = p["body"].replace("{{SITE}}", SITE_URL)
+    redirect_to = (p.get("redirect") or "").strip()
+    if typ == "redirect" and redirect_to:
+        # Thin-post consolidations: HTML fallback for GitHub Pages; list real 301s in REDIRECTS.md.
+        dest = redirect_to if redirect_to.startswith("http") else (SITE_URL.rstrip("/") + "/" + redirect_to.lstrip("/"))
+        body = (
+            f'<p class="lead">This page has moved to <a href="{html.escape(dest)}">{html.escape(dest)}</a>.</p>'
+            f'<p>Please update your bookmarks. <a href="{html.escape(dest)}">Continue to the current page</a>.</p>'
+        )
 
     if "{{BLOG_LIST}}" in body:
         def post_li(b):
@@ -372,6 +380,12 @@ def render(p, pages_by_slug, blog_posts):
     head.append(f'<meta name="description" content="{html.escape(desc)}">')
     if noindex:
         head.append('<meta name="robots" content="noindex">')
+    if typ == "redirect" and redirect_to:
+        dest = redirect_to if redirect_to.startswith("http") else (SITE_URL.rstrip("/") + "/" + redirect_to.lstrip("/"))
+        head.append(f'<link rel="canonical" href="{html.escape(dest)}">')
+        head.append(f'<meta http-equiv="refresh" content="0;url={html.escape(dest)}">')
+        # Drop the usual self-canonical added below for live pages.
+        # (canonical already set to the destination.)
     else:
         head.append(f'<link rel="canonical" href="{url}">')
     css = SITE_URL + "style.css" if slug == "404.html" else prefix + "style.css"
@@ -482,7 +496,7 @@ def main():
         dest = os.path.join(ROOT, p["slug"])
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, "w", encoding="utf-8").write(render(p, by_slug, blog_posts))
-    indexable = [p for p in pages if p["type"] != "noindex"]
+    indexable = [p for p in pages if p["type"] not in ("noindex", "redirect")]
     order = {s: i for i, (s, _) in enumerate(NAV)}
     indexable.sort(key=lambda p: (order.get(p["slug"], order.get(p["slug"].replace("index.html", ""), 99)), p["slug"]))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -507,7 +521,7 @@ def main():
     info = [by_slug[s] for s in ("about.html", "contact.html", "terms.html", "privacy.html", "disclaimer.html", "editorial-disclosure.html", "photo-credits.html", "image-policy/index.html") if s in by_slug]
     breeds_anchor = by_slug.get("breeds.html", {}).get("anchors", "").replace("{{SITE}}", SITE_URL)
     llms = [f"# {SITE_NAME}", "",
-            f"> {SITE_NAME} is a free, original, plain language guide to cats for owners and future owners: cat breeds and their inherited health risks, everyday care, health warning signs and emergencies, behavior and body language, nutrition, kittens and senior cats. Every guide answers the main question first and cites veterinary sources such as the Cornell Feline Health Center, AAFP, AAHA, International Cat Care and UC Davis.",
+            f"> {SITE_NAME} is a free, original cat lookup site: one structured page per breed (coat, traits, inherited health risks) and evergreen is-it-toxic-to-cats pages for plants and foods, cited to ASPCA poison control and veterinary sources (Cornell Feline Health Center, UC Davis, FDA and others). Guides still cover care, health, behavior, nutrition, kittens and senior cats. Educational only, not veterinary advice.",
             "", "The content is general education, not veterinary advice.", "", "## Guides"]
     for p in guides:
         llms.append(line(p))
