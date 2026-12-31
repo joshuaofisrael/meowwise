@@ -10,3 +10,4 @@ Original, sourced cat care information site operated by Joshua Israel Ventures L
 - After every publish: add the page in `_src/`, rebuild (sitemap and llms.txt regenerate), push, wait for Pages, run `./indexnow.sh <changed urls>`, log it in `seo-log.md`.
 - Analytics: set `CF_BEACON_TOKEN` in `_build.py` once a Cloudflare Web Analytics token exists. Search Console: set `GSC_TOKEN`.
 - Toxic plant and household checker: edit `_tools/gen_toxic.py` (entries, sources, REVIEWED date), run it, then `python3 _build.py`.
+- Breed + toxic lookup pages: run `python3 _tools/gen_lookup_pages.py` (uses breed table facts and toxic ENTRIES only), then regenerate the checker and `python3 _build.py`. Toxicity pages set `vetbox: yes`. Thin-post 301s are listed in `REDIRECTS.md`.

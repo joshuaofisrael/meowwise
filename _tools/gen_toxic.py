@@ -3,7 +3,49 @@
 Edit ENTRIES, set REVIEWED, run this, then python3 _build.py. Only add entries with a reputable source."""
 import re, os
 REVIEWED = "2026-10-08"; REVIEWED_H = "8 October 2026"
-UPDATED = "2026-10-21"  # last content edit (blog links); bump when editing
+UPDATED = "2026-12-31"  # last content edit (lookup page links); bump when editing
+# Per-item "is X toxic" pages (anchor -> blog slug). Lilies keep the ranking URL.
+LOOKUP = {
+    "daylily": "is-daylily-toxic-to-cats.html",
+    "lily-of-the-valley": "is-lily-of-the-valley-toxic-to-cats.html",
+    "peace-lily": "is-peace-lily-toxic-to-cats.html",
+    "calla-lily": "is-calla-lily-toxic-to-cats.html",
+    "tulip": "is-tulip-toxic-to-cats.html",
+    "daffodil": "is-daffodil-toxic-to-cats.html",
+    "hyacinth": "is-hyacinth-toxic-to-cats.html",
+    "iris": "is-iris-toxic-to-cats.html",
+    "chrysanthemum": "is-chrysanthemum-toxic-to-cats.html",
+    "amaryllis": "is-amaryllis-toxic-to-cats.html",
+    "hydrangea": "is-hydrangea-toxic-to-cats.html",
+    "golden-pothos": "is-golden-pothos-toxic-to-cats.html",
+    "philodendron": "is-philodendron-toxic-to-cats.html",
+    "dieffenbachia": "is-dieffenbachia-toxic-to-cats.html",
+    "snake-plant": "is-snake-plant-toxic-to-cats.html",
+    "aloe": "is-aloe-toxic-to-cats.html",
+    "jade-plant": "is-jade-plant-toxic-to-cats.html",
+    "kalanchoe": "is-kalanchoe-toxic-to-cats.html",
+    "english-ivy": "is-english-ivy-toxic-to-cats.html",
+    "cyclamen": "is-cyclamen-toxic-to-cats.html",
+    "poinsettia": "is-poinsettia-toxic-to-cats.html",
+    "spider-plant": "is-spider-plant-toxic-to-cats.html",
+    "boston-fern": "is-boston-fern-toxic-to-cats.html",
+    "african-violet": "is-african-violet-toxic-to-cats.html",
+    "areca-palm": "is-areca-palm-toxic-to-cats.html",
+    "sago-palm": "is-sago-palm-toxic-to-cats.html",
+    "foxglove": "is-foxglove-toxic-to-cats.html",
+    "oleander": "is-oleander-toxic-to-cats.html",
+    "azalea": "is-azalea-toxic-to-cats.html",
+    "holly": "is-holly-toxic-to-cats.html",
+    "mistletoe": "is-mistletoe-toxic-to-cats.html",
+    "catnip": "is-catnip-toxic-to-cats.html",
+    "onion-garlic": "is-onion-garlic-toxic-to-cats.html",
+    "chocolate-caffeine": "is-chocolate-toxic-to-cats.html",
+    "grapes-raisins": "is-grapes-toxic-to-cats.html",
+    "xylitol": "is-xylitol-toxic-to-cats.html",
+    "alcohol-dough": "is-alcohol-toxic-to-cats.html",
+    "milk": "is-milk-toxic-to-cats.html",
+    "true-lilies": "are-lilies-poisonous-to-cats.html",
+}
 A = "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/"
 C = "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/"
 S = {
@@ -98,8 +140,10 @@ for g in GROUPS:
     for a, n, aka, grp, lvl, ex, src in [e for e in ENTRIES if e[3] == g]:
         call = CALL if lvl != N else ""
         q = (n + " " + aka + " " + g).lower().replace('"', "")
+        lookup = LOOKUP.get(a)
+        lookup_html = f'<br><a href="/blog/{lookup}">Full lookup page</a>' if lookup else ""
         rows.append(f'<tr id="{a}" data-q="{q}" data-g="{g}"><td><b>{n}</b>' + (f'<br><span class="sci">{aka}</span>' if aka else "") +
-                    f'<br><a class="sci" href="#{a}">#{a}</a></td><td class="{CLS[lvl]}">{lvl}</td><td>{call}{ex}</td>'
+                    f'<br><a class="sci" href="#{a}">#{a}</a>{lookup_html}</td><td class="{CLS[lvl]}">{lvl}</td><td>{call}{ex}</td>'
                     f'<td>{src_html(src)}<br><span class="sci">Reviewed {REVIEWED}</span></td></tr>')
 n = len(ENTRIES)
 jump = " · ".join(f'<a href="#{re.sub("[^a-z]+","-",g.lower()).strip("-")}">{g}</a>' for g in GROUPS)

@@ -186,3 +186,16 @@ Pending: Cloudflare beacon token (API token lacks Web Analytics permission), GSC
   - /blog/cat-straining-to-pee.html. Re-read Cornell's feline lower urinary tract page (page says updated October 2016) and the PubMed abstract of Taylor and colleagues, 2025 iCatCare consensus guidelines (39935081). Hospitalization is a few days to several weeks, matching Cornell. Reused images/ai-cat-vet-examination-table.webp. No new image.
   - /blog/how-often-should-a-cat-see-the-vet.html. Re-read the AAHA/AAFP life stage page, AVMA News on the 2021 AAFP senior guidelines (28 July 2021), Cornell chronic kidney disease (updated January 2025, including the 60% hypertension figure) and Cornell dental disease (updated June 2017). Reused images/ai-senior-tabby-cat-resting-on-blanket.webp. No new image.
 - Legal gate held=none. AdSense head tag, ads.txt, GA4 and the Cloudflare beacon were not changed.
+
+## 2026-12-31 — Lookup rebrand (breed + toxic pages)
+- Pivot: home and hubs emphasize narrow evergreen lookups (one page per breed; is-[item]-toxic-to-cats pages) instead of a broad cat-care blog pitch. Homepage GSC avg position was ~65.
+- Added 15 `/breeds/*.html` lookup pages from the existing breeds table + Cornell/UC Davis/iCatCare sources already on the hub. Consistent Field/Detail table on every breed page. Hub `/breeds.html` URL kept; rows link to lookups.
+- Added 38 `/blog/is-*-toxic-to-cats.html` pages from `_tools/gen_toxic.py` ENTRIES only (no invented symptoms). Each page uses front-matter `vetbox: yes` (vet disclaimer box). Lily ranking URL `/blog/are-lilies-poisonous-to-cats.html` kept. Checker rows link to lookup pages.
+- Thin posts turned into redirect stubs (noindex + meta refresh + destination canonical). True HTTP 301 list in `REDIRECTS.md` for Cloudflare after merge:
+  - `/blog/why-do-cats-headbutt-you.html` → `/behavior.html`
+  - `/blog/what-are-cat-whiskers-for.html` → `/glossary.html`
+  - `/blog/why-do-cats-lie-in-the-sun.html` → `/care.html`
+  - `/blog/why-do-cats-bring-you-dead-animals.html` → `/blog/how-to-stop-cat-hunting.html`
+  - Kept `/blog/why-do-cats-slow-blink.html` (sourced research post with many internal links)
+- Ranking URLs kept (boxes, litter boxes, color vision, sweet taste, love, meow, grass, lilies, teachers, toxic checker, breeds hub, etc.).
+- GA4, Cloudflare beacon, consent banner and ads.txt untouched. Legal gate held=none. PR only; no merge/deploy.
