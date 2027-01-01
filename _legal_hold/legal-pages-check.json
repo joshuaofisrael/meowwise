@@ -1,0 +1,127 @@
+{
+  "legal_pages": [
+    {
+      "path": "terms.html",
+      "present": true,
+      "has_llc": true,
+      "has_contact": true,
+      "mentions_adsense_active": false,
+      "mentions_tracking_disabled": true
+    },
+    {
+      "path": "privacy.html",
+      "present": true,
+      "has_llc": true,
+      "has_contact": true,
+      "mentions_adsense_active": false,
+      "mentions_tracking_disabled": true
+    },
+    {
+      "path": "disclaimer.html",
+      "present": true,
+      "has_llc": true,
+      "has_contact": true,
+      "mentions_adsense_active": false,
+      "mentions_tracking_disabled": true
+    },
+    {
+      "path": "editorial-disclosure.html",
+      "present": true,
+      "has_llc": true,
+      "has_contact": true,
+      "mentions_adsense_active": false,
+      "mentions_tracking_disabled": true
+    },
+    {
+      "path": "contact.html",
+      "present": true,
+      "has_llc": false,
+      "has_contact": true,
+      "mentions_adsense_active": false,
+      "mentions_tracking_disabled": true
+    },
+    {
+      "path": "about.html",
+      "present": true,
+      "has_llc": false,
+      "has_contact": true,
+      "mentions_adsense_active": false,
+      "mentions_tracking_disabled": true
+    },
+    {
+      "path": "photo-credits.html",
+      "present": true,
+      "has_llc": false,
+      "has_contact": true,
+      "mentions_adsense_active": false,
+      "mentions_tracking_disabled": true
+    },
+    {
+      "path": "image-policy/index.html",
+      "present": true,
+      "has_llc": false,
+      "has_contact": true,
+      "mentions_adsense_active": false,
+      "mentions_tracking_disabled": true
+    },
+    {
+      "path": "thanks.html",
+      "present": true,
+      "has_llc": false,
+      "has_contact": true,
+      "mentions_adsense_active": false,
+      "mentions_tracking_disabled": true
+    },
+    {
+      "path": "404.html",
+      "present": true,
+      "has_llc": false,
+      "has_contact": true,
+      "mentions_adsense_active": false,
+      "mentions_tracking_disabled": true
+    }
+  ],
+  "local_link_issues_on_changed_pages": [],
+  "live_url_checks": [
+    {
+      "url": "https://meowwise.com/",
+      "status": 200
+    },
+    {
+      "url": "https://meowwise.com/toxic-to-cats.html",
+      "status": 200
+    },
+    {
+      "url": "https://meowwise.com/privacy.html",
+      "status": 200
+    },
+    {
+      "url": "https://meowwise.com/teachers/",
+      "status": 200
+    },
+    {
+      "url": "https://meowwise.com/games/",
+      "status": 200
+    }
+  ],
+  "child_directed_inventory": {
+    "games_pages": [
+      "games/index.html",
+      "games/read-the-cat/index.html",
+      "games/whisker-pairs/index.html"
+    ],
+    "teachers_pages": [
+      "teachers/cat-adaptations-lesson-plan.html",
+      "teachers/cat-fact-sheet.html",
+      "teachers/cat-quiz.html",
+      "teachers/cat-worksheet-3rd-grade.html",
+      "teachers/index.html",
+      "teachers/vocabulary.html"
+    ],
+    "privacy_documents_child_directed": false
+  },
+  "notes": [
+    "Live Cloudflare Pages build may be ahead of repo (GA4 loads on live as of fetch).",
+    "ads.txt kept (currently empty / AdSense detached) and not deleted."
+  ]
+}

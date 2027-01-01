@@ -1,0 +1,617 @@
+{
+  "note": "Real geo-IP cannot be simulated; EEA-like is locale/timezone only.",
+  "cases": [
+    {
+      "label": "local-branch/US",
+      "base": "http://127.0.0.1:8765/",
+      "locale": "en-US",
+      "timezone": "America/New_York",
+      "gpc": false,
+      "zero_nonessential_requests": true,
+      "stages": [
+        {
+          "stage": "1_first_load_before_interaction",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false
+        },
+        {
+          "stage": "2_after_reject",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false,
+          "note": "no consent banner (expected under tracking hold on branch)"
+        },
+        {
+          "stage": "3_after_withdraw_reject",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false,
+          "note": "no Cookie settings control under tracking hold"
+        },
+        {
+          "stage": "4_after_accept",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "note": "no Accept control \u2014 tracking hold: zero nonessential scripts expected"
+        }
+      ]
+    },
+    {
+      "label": "local-branch/US+GPC",
+      "base": "http://127.0.0.1:8765/",
+      "locale": "en-US",
+      "timezone": "America/New_York",
+      "gpc": true,
+      "zero_nonessential_requests": true,
+      "stages": [
+        {
+          "stage": "1_first_load_before_interaction",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false
+        },
+        {
+          "stage": "2_after_reject",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false,
+          "note": "no consent banner (expected under tracking hold on branch)"
+        },
+        {
+          "stage": "3_after_withdraw_reject",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false,
+          "note": "no Cookie settings control under tracking hold"
+        },
+        {
+          "stage": "4_after_accept",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "note": "no Accept control \u2014 tracking hold: zero nonessential scripts expected"
+        }
+      ]
+    },
+    {
+      "label": "live/US",
+      "base": "https://meowwise.com/",
+      "locale": "en-US",
+      "timezone": "America/New_York",
+      "gpc": false,
+      "zero_nonessential_requests": false,
+      "stages": [
+        {
+          "stage": "1_first_load_before_interaction",
+          "tracker_request_count": 7,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771110525&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=850513266.1798771111&frm=0&ngs=1&pscdl=denied&rcb=7&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385422~124411064~125040403~125040411&sid=1798771110&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=287",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            {
+              "name": "_ga_R5TMVXKZHJ",
+              "domain": ".meowwise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".meowwise.com"
+            }
+          ],
+          "localStorage_keys": [],
+          "has_consent_banner": true,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "2_after_reject",
+          "tracker_request_count": 7,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771110525&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=850513266.1798771111&frm=0&ngs=1&pscdl=denied&rcb=7&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385422~124411064~125040403~125040411&sid=1798771110&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=287",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "has_consent_banner": false,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "3_after_withdraw_reject",
+          "tracker_request_count": 8,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771110525&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=850513266.1798771111&frm=0&ngs=1&pscdl=denied&rcb=7&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385422~124411064~125040403~125040411&sid=1798771110&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=287",
+            "https://cloudflareinsights.com/cdn-cgi/rum",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za200zd9283854512xf1&_p=1798771110525&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=319841263.1798771114&frm=0&ngs=1&pscdl=denied&rcb=7&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115616986~115938465~115938468~120213116~120385422~124411064~125040403~125040411&sid=1798771113&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=3311"
+          ],
+          "cookies": [],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "has_consent_banner": false,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "4_after_accept",
+          "tracker_request_count": 7,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771114770&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=209916006.1798771115&frm=0&ngs=1&pscdl=denied&rcb=3&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385423~124325908~124896445~125040403~125040411&sid=1798771114&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=283",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            {
+              "name": "_ga_R5TMVXKZHJ",
+              "domain": ".meowwise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".meowwise.com"
+            }
+          ],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "note": "Accept available"
+        }
+      ]
+    },
+    {
+      "label": "live/US+GPC",
+      "base": "https://meowwise.com/",
+      "locale": "en-US",
+      "timezone": "America/New_York",
+      "gpc": true,
+      "zero_nonessential_requests": false,
+      "stages": [
+        {
+          "stage": "1_first_load_before_interaction",
+          "tracker_request_count": 12,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1h1v9283854512za208zd9283854512xf1&_p=1798771118245&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1074407567.1798771118&frm=0&ngs=1&pscdl=denied&rcb=5&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&sid=1798771118&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=252",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.init&eid=4&u=AAAAAIADAAAAAACAAAAAAAAY&ut=AAAI&h=Ag&tr=1ogtautoevents.1ogt1pdatav2.1ccdgafirst.1setproductsettings.1ccdgaregscope.1ccdemdownload.1ccdemform.1ccdemoutboundclick.1ccdempageview.1ccdemscroll.1ccdemsitesearch.1ccdemvideo.1ccdconversionmarking.1ccdautoredact.1ccdgalast&ti=2ogtautoevents.2ogt1pdatav2.2ccdgafirst.2setproductsettings.2ccdgaregscope.2ccdemdownload.2ccdemform.2ccdemoutboundclick.2ccdempageview.2ccdemscroll.2ccdemsitesearch.2ccdemvideo.2ccdconversionmarking.2ccdautoredact.2ccdgalast&z=0",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.js&eid=5&u=AAAAAIADAAAAAACAAAAAAAAY&ut=AAAI&h=Ag&tr=1gct&ti=2gct&z=0",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtag.config&eid=13&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&epr=1G.2G&tr=1destga&ti=2destga&z=0",
+            "https://cloudflareinsights.com/cdn-cgi/rum",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.dom&eid=14&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&z=0",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.load&eid=15&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&z=0"
+          ],
+          "cookies": [
+            {
+              "name": "_ga_R5TMVXKZHJ",
+              "domain": ".meowwise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".meowwise.com"
+            }
+          ],
+          "localStorage_keys": [],
+          "has_consent_banner": true,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "2_after_reject",
+          "tracker_request_count": 12,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1h1v9283854512za208zd9283854512xf1&_p=1798771118245&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1074407567.1798771118&frm=0&ngs=1&pscdl=denied&rcb=5&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&sid=1798771118&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=252",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.init&eid=4&u=AAAAAIADAAAAAACAAAAAAAAY&ut=AAAI&h=Ag&tr=1ogtautoevents.1ogt1pdatav2.1ccdgafirst.1setproductsettings.1ccdgaregscope.1ccdemdownload.1ccdemform.1ccdemoutboundclick.1ccdempageview.1ccdemscroll.1ccdemsitesearch.1ccdemvideo.1ccdconversionmarking.1ccdautoredact.1ccdgalast&ti=2ogtautoevents.2ogt1pdatav2.2ccdgafirst.2setproductsettings.2ccdgaregscope.2ccdemdownload.2ccdemform.2ccdemoutboundclick.2ccdempageview.2ccdemscroll.2ccdemsitesearch.2ccdemvideo.2ccdconversionmarking.2ccdautoredact.2ccdgalast&z=0",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.js&eid=5&u=AAAAAIADAAAAAACAAAAAAAAY&ut=AAAI&h=Ag&tr=1gct&ti=2gct&z=0",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtag.config&eid=13&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&epr=1G.2G&tr=1destga&ti=2destga&z=0",
+            "https://cloudflareinsights.com/cdn-cgi/rum",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.dom&eid=14&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&z=0",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.load&eid=15&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&z=0"
+          ],
+          "cookies": [],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "has_consent_banner": false,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "3_after_withdraw_reject",
+          "tracker_request_count": 14,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1h1v9283854512za208zd9283854512xf1&_p=1798771118245&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1074407567.1798771118&frm=0&ngs=1&pscdl=denied&rcb=5&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&sid=1798771118&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=252",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.init&eid=4&u=AAAAAIADAAAAAACAAAAAAAAY&ut=AAAI&h=Ag&tr=1ogtautoevents.1ogt1pdatav2.1ccdgafirst.1setproductsettings.1ccdgaregscope.1ccdemdownload.1ccdemform.1ccdemoutboundclick.1ccdempageview.1ccdemscroll.1ccdemsitesearch.1ccdemvideo.1ccdconversionmarking.1ccdautoredact.1ccdgalast&ti=2ogtautoevents.2ogt1pdatav2.2ccdgafirst.2setproductsettings.2ccdgaregscope.2ccdemdownload.2ccdemform.2ccdemoutboundclick.2ccdempageview.2ccdemscroll.2ccdemsitesearch.2ccdemvideo.2ccdconversionmarking.2ccdautoredact.2ccdgalast&z=0",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.js&eid=5&u=AAAAAIADAAAAAACAAAAAAAAY&ut=AAAI&h=Ag&tr=1gct&ti=2gct&z=0",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtag.config&eid=13&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&epr=1G.2G&tr=1destga&ti=2destga&z=0",
+            "https://cloudflareinsights.com/cdn-cgi/rum",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.dom&eid=14&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&z=0",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=gtm.load&eid=15&u=AAAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&z=0",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&_p=1798771118245&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=652729139.1798771121&frm=0&ngs=1&pscdl=denied&rcb=5&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&sid=1798771121&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=3246",
+            "https://www.googletagmanager.com/a?id=G-R5TMVXKZHJ&v=3&t=t&pid=858358258&gtm=45je6cg1h1v9283854512za200zd9283854512xf1&cv=1&rv=6cg1&tc=17&x=1&tag_exp=115616986~115938465~115938468~120213116~120385422~125040403~125040411&es=1&e=*&eid=17&u=AgAAAIADAAAAACCAAAAAAAAY&ut=AAAI&h=Ag&epr=1G.2G&z=0"
+          ],
+          "cookies": [],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "has_consent_banner": false,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "4_after_accept",
+          "tracker_request_count": 7,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771122472&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1884895497.1798771123&frm=0&ngs=1&pscdl=denied&rcb=0&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385422~124896444~125040403~125040411&sid=1798771122&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=284",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            {
+              "name": "_ga_R5TMVXKZHJ",
+              "domain": ".meowwise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".meowwise.com"
+            }
+          ],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "note": "Accept available"
+        }
+      ]
+    },
+    {
+      "label": "local-branch/EEA-like",
+      "base": "http://127.0.0.1:8765/",
+      "locale": "de-DE",
+      "timezone": "Europe/Berlin",
+      "gpc": false,
+      "zero_nonessential_requests": true,
+      "stages": [
+        {
+          "stage": "1_first_load_before_interaction",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false
+        },
+        {
+          "stage": "2_after_reject",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false,
+          "note": "no consent banner (expected under tracking hold on branch)"
+        },
+        {
+          "stage": "3_after_withdraw_reject",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false,
+          "note": "no Cookie settings control under tracking hold"
+        },
+        {
+          "stage": "4_after_accept",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "note": "no Accept control \u2014 tracking hold: zero nonessential scripts expected"
+        }
+      ]
+    },
+    {
+      "label": "local-branch/EEA-like+GPC",
+      "base": "http://127.0.0.1:8765/",
+      "locale": "de-DE",
+      "timezone": "Europe/Berlin",
+      "gpc": true,
+      "zero_nonessential_requests": true,
+      "stages": [
+        {
+          "stage": "1_first_load_before_interaction",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false
+        },
+        {
+          "stage": "2_after_reject",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false,
+          "note": "no consent banner (expected under tracking hold on branch)"
+        },
+        {
+          "stage": "3_after_withdraw_reject",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "has_consent_banner": false,
+          "has_cookie_settings": false,
+          "note": "no Cookie settings control under tracking hold"
+        },
+        {
+          "stage": "4_after_accept",
+          "tracker_request_count": 0,
+          "tracker_requests": [],
+          "cookies": [],
+          "localStorage_keys": [],
+          "note": "no Accept control \u2014 tracking hold: zero nonessential scripts expected"
+        }
+      ]
+    },
+    {
+      "label": "live/EEA-like",
+      "base": "https://meowwise.com/",
+      "locale": "de-DE",
+      "timezone": "Europe/Berlin",
+      "gpc": false,
+      "zero_nonessential_requests": false,
+      "stages": [
+        {
+          "stage": "1_first_load_before_interaction",
+          "tracker_request_count": 7,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771133449&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=356770968.1798771134&frm=0&ngs=1&pscdl=denied&rcb=14&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616985~115938465~115938468~120213116~120385423~124411064~125040403~125040411&sid=1798771133&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=326",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            {
+              "name": "_ga_R5TMVXKZHJ",
+              "domain": ".meowwise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".meowwise.com"
+            }
+          ],
+          "localStorage_keys": [],
+          "has_consent_banner": true,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "2_after_reject",
+          "tracker_request_count": 7,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771133449&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=356770968.1798771134&frm=0&ngs=1&pscdl=denied&rcb=14&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616985~115938465~115938468~120213116~120385423~124411064~125040403~125040411&sid=1798771133&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=326",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "has_consent_banner": false,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "3_after_withdraw_reject",
+          "tracker_request_count": 8,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771133449&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=356770968.1798771134&frm=0&ngs=1&pscdl=denied&rcb=14&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616985~115938465~115938468~120213116~120385423~124411064~125040403~125040411&sid=1798771133&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=326",
+            "https://cloudflareinsights.com/cdn-cgi/rum",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za200zd9283854512xf1&_p=1798771133449&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=777090989.1798771137&frm=0&ngs=1&pscdl=denied&rcb=14&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=2&tag_exp=115616985~115938465~115938468~120213116~120385423~124411064~125040403~125040411&sid=1798771136&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=3327"
+          ],
+          "cookies": [],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "has_consent_banner": false,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "4_after_accept",
+          "tracker_request_count": 7,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771137675&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=206142780.1798771138&frm=0&ngs=1&pscdl=denied&rcb=2&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616986~115938466~115938469~120213116~120385423~125040403~125040411&sid=1798771137&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=255",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            {
+              "name": "_ga_R5TMVXKZHJ",
+              "domain": ".meowwise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".meowwise.com"
+            }
+          ],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "note": "Accept available"
+        }
+      ]
+    },
+    {
+      "label": "live/EEA-like+GPC",
+      "base": "https://meowwise.com/",
+      "locale": "de-DE",
+      "timezone": "Europe/Berlin",
+      "gpc": true,
+      "zero_nonessential_requests": false,
+      "stages": [
+        {
+          "stage": "1_first_load_before_interaction",
+          "tracker_request_count": 7,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771141266&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1031893462.1798771141&frm=0&ngs=1&pscdl=denied&rcb=11&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616985~115938466~115938469~120213116~120385422~125040403~125040411&sid=1798771141&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=336",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            {
+              "name": "_ga_R5TMVXKZHJ",
+              "domain": ".meowwise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".meowwise.com"
+            }
+          ],
+          "localStorage_keys": [],
+          "has_consent_banner": true,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "2_after_reject",
+          "tracker_request_count": 7,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771141266&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1031893462.1798771141&frm=0&ngs=1&pscdl=denied&rcb=11&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616985~115938466~115938469~120213116~120385422~125040403~125040411&sid=1798771141&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=336",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "has_consent_banner": false,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "3_after_withdraw_reject",
+          "tracker_request_count": 8,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za208zd9283854512xf1&_p=1798771141266&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1031893462.1798771141&frm=0&ngs=1&pscdl=denied&rcb=11&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616985~115938466~115938469~120213116~120385422~125040403~125040411&sid=1798771141&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=336",
+            "https://cloudflareinsights.com/cdn-cgi/rum",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6cg1v9283854512za200zd9283854512xf1&_p=1798771141266&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=1045020838.1798771144&frm=0&ngs=1&pscdl=denied&rcb=11&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=2&tag_exp=115616985~115938466~115938469~120213116~120385422~125040403~125040411&sid=1798771144&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=3302"
+          ],
+          "cookies": [],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "has_consent_banner": false,
+          "has_cookie_settings": true
+        },
+        {
+          "stage": "4_after_accept",
+          "tracker_request_count": 7,
+          "tracker_requests": [
+            "https://www.googletagmanager.com/gtag/js?id=G-R5TMVXKZHJ",
+            "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyX8EemK.woff2",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-R5TMVXKZHJ&gtm=45je6ch0h2v9283854512za208zd9283854512xf1&_p=1798771145490&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=643705175.1798771146&frm=0&ngs=1&pscdl=denied&rcb=16&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616986~115938466~115938469~119793973~120213116~120385422~124325910~124896445~125040403~125040411&sid=1798771145&sct=1&seg=0&dl=https%3A%2F%2Fmeowwise.com%2F&dt=MeowWise%3A%20Cat%20Care%2C%20Breeds%2C%20Health%20%26%20Behavior%20Guide&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=336",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            {
+              "name": "_ga_R5TMVXKZHJ",
+              "domain": ".meowwise.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".meowwise.com"
+            }
+          ],
+          "localStorage_keys": [
+            "mtm-analytics-consent"
+          ],
+          "note": "Accept available"
+        }
+      ]
+    }
+  ]
+}

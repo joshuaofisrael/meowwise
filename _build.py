@@ -13,10 +13,15 @@ SITE_NAME = "MeowWise"
 LEGAL = "Joshua Israel Ventures LLC"
 EMAIL = "joshuaofisrael@gmail.com"
 INDEXNOW_KEY = "fbe2e797c1db901fb91646b40e01856f"
-GA4_ID = "G-R5TMVXKZHJ"   # GA4, loaded only after consent
-CF_BEACON_TOKEN = "9ee8d6c8b58a46269869669b5c00c42c"      # Cloudflare Web Analytics token; empty = beacon omitted
+# IDs kept intact under legal hold; injection gated by LEGAL_HOLD_NONESSENTIAL_TRACKING.
+GA4_ID = "G-R5TMVXKZHJ"   # GA4 measurement ID (do not delete; hold disables loading)
+CF_BEACON_TOKEN = "9ee8d6c8b58a46269869669b5c00c42c"      # Cloudflare Web Analytics token (do not delete; hold disables beacon)
 GSC_TOKEN = "n-CT2j0L2EDabM9k0DipiKhgW2O-dqoDbQyRCSWqCc4"            # Google Search Console verification token; empty = tag omitted
-TODAY = "2026-11-20"
+TODAY = "2027-01-01"
+
+# Reversible legal holds (see _legal_hold/README.md). Set False only after owner/counsel approval.
+LEGAL_HOLD_TOXIC_SAFE_VERDICTS = True
+LEGAL_HOLD_NONESSENTIAL_TRACKING = True
 
 # Pages that show the shared emergency / poison-helpline box. The fragment is
 # rendered here so a rebuild cannot drop it. Numbers re-checked 20 Nov 2026
@@ -56,8 +61,10 @@ YARN = ('<svg class="yarn" viewBox="0 0 40 40" width="34" height="34" aria-hidde
         '<circle cx="18" cy="18" r="12" fill="#f8cfe2" stroke="#b5487e" stroke-width="1.5"/>'
         '<path d="M8 14c6 2 14 2 20-4M7 20c8 2 16 0 22-8M10 26c6-1 12-5 16-12M22 7c-3 6-3 15 1 22" fill="none" stroke="#b5487e" stroke-width="1.3"/>'
         '<path d="M28 26c4 3 6 6 3 9s-6 0-8 3" fill="none" stroke="#b5487e" stroke-width="1.3" stroke-linecap="round"/></svg>')
-FONT_LINKS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&amp;display=swap">')
+# Google Fonts is a third-party request; omitted while LEGAL_HOLD_NONESSENTIAL_TRACKING is True.
+FONT_LINKS_LIVE = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+                   '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&amp;display=swap">')
+FONT_LINKS = "" if LEGAL_HOLD_NONESSENTIAL_TRACKING else FONT_LINKS_LIVE
 
 
 def parse(path):
@@ -157,12 +164,12 @@ def vet_box():
     """Emergency guidance. Keep phone numbers in this one fragment."""
     return ('<aside class="card warn vetbox" id="vet-help" aria-labelledby="vet-help-h">'
             '<h2 id="vet-help-h">When to call a vet or emergency clinic</h2>'
-            '<p>Call your veterinarian or an emergency clinic immediately if your cat has difficulty breathing, collapses, strains to pee and passes little or nothing, has a seizure, has been injured, or may have eaten or touched a lily, a human medicine, or another poison.</p>'
+            '<p>Contact your veterinarian or animal poison control now if your cat has difficulty breathing, collapses, strains to pee and passes little or nothing, has a seizure, has been injured, or may have eaten or touched a lily, a human medicine, an unknown item, or another poison. Lilies are always an emergency.</p>'
             '<ul>'
-            '<li>ASPCA Animal Poison Control Center: <a href="tel:+18884264435">(888) 426-4435</a></li>'
-            '<li>Pet Poison Helpline: <a href="tel:+18557647661">(855) 764-7661</a></li>'
+            '<li>ASPCA Animal Poison Control Center (ASPCA APCC): <a href="tel:+18884264435">888-426-4435</a></li>'
+            '<li>Pet Poison Helpline: <a href="tel:+18557647661">855-764-7661</a></li>'
             '</ul>'
-            '<p>A consultation fee may apply. This site is educational and is not a substitute for professional veterinary advice.</p>'
+            '<p>Fees may apply. This site is educational and is not a substitute for professional veterinary advice. It does not tell you that an item is safe.</p>'
             '</aside>')
 
 
@@ -432,26 +439,35 @@ def render(p, pages_by_slug, blog_posts):
     footer = (DIVIDER + f'<footer>{YARN}<section class="contact-us" id="contact-us" aria-labelledby="contact-us-h"><h2 id="contact-us-h">Contact us</h2>'
               f'<p>Questions, corrections or ideas? <a href="{link("contact.html")}">Send us a message</a> through our contact form.</p></section>'
               f'<p>{SITE_NAME}: original educational content about cats. All text and illustrations are original; photos are CC0 and credited, and AI generated images are labelled. Not a substitute for veterinary care.</p>'
-              f'<p class="legal"><a href="{link("terms.html")}">Terms</a> · <a href="{link("privacy.html")}">Privacy</a> · <a href="{link("disclaimer.html")}">Disclaimer</a> · <a href="{link("editorial-disclosure.html")}">Editorial disclosure</a> · <a href="{link("contact.html")}">Contact</a> · <a href="{link("about.html")}">About</a> · <a href="{link("blog/")}">Blog</a> · <a href="{link("teachers/")}">For teachers</a> · <a href="{link("research/")}">Research</a> · <a href="{link("games/")}">Games</a> · <a href="{link("photo-credits.html")}">Photo credits</a> · <a href="{link("image-policy/")}">Image policy</a> · <a href="#" data-consent-open>Cookie settings</a></p></footer>')
+              f'<p class="legal"><a href="{link("terms.html")}">Terms</a> · <a href="{link("privacy.html")}">Privacy</a> · <a href="{link("disclaimer.html")}">Disclaimer</a> · <a href="{link("editorial-disclosure.html")}">Editorial disclosure</a> · <a href="{link("contact.html")}">Contact</a> · <a href="{link("about.html")}">About</a> · <a href="{link("blog/")}">Blog</a> · <a href="{link("teachers/")}">For teachers</a> · <a href="{link("research/")}">Research</a> · <a href="{link("games/")}">Games</a> · <a href="{link("photo-credits.html")}">Photo credits</a> · <a href="{link("image-policy/")}">Image policy</a>'
+              + ('' if LEGAL_HOLD_NONESSENTIAL_TRACKING else ' · <a href="#" data-consent-open>Cookie settings</a>')
+              + '</p></footer>')
+    # Animal-site COPPA hold: keep GA4_ID / CF_BEACON_TOKEN / ads.txt intact but do not inject nonessential trackers or ads.
     beacon = ""
-    if CF_BEACON_TOKEN:
-        beacon = ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
-                  f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script><!-- End Cloudflare Web Analytics -->")
     consent = ""
-    if GA4_ID:
-        consent = ("<style>#mtm-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:999;max-width:560px;margin:0 auto;background:#fff;color:#222;border:2px solid #333;border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px rgba(0,0,0,.2);font-size:15px;line-height:1.4}"
-                   "#mtm-consent p{margin:0 0 8px}#mtm-consent button{font:inherit;padding:8px 14px;margin-right:8px;border-radius:8px;border:2px solid #333;cursor:pointer;background:#fff;color:#222}#mtm-consent .acc{background:#333;color:#fff}</style>"
-                   "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-                   "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
-                   f"(function(){{var K='mtm-analytics-consent',ID='{GA4_ID}',L=0;"
-                   "function load(){if(L)return;L=1;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',ID);}"
-                   "function close(){var b=document.getElementById('mtm-consent');if(b)b.remove();}"
-                   "function set(v){try{localStorage.setItem(K,v)}catch(e){}close();if(v==='granted')load();else{gtag('consent','update',{analytics_storage:'denied'});document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){document.cookie=n+'=;Max-Age=0;path=/;domain=.'+location.hostname.replace(/^www\\./,'');document.cookie=n+'=;Max-Age=0;path=/';}});}}"
-                   "function show(){if(document.getElementById('mtm-consent'))return;var d=document.createElement('div');d.id='mtm-consent';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookie consent');"
-                   "d.innerHTML='<p>We would like to use Google Analytics cookies to understand how visitors use MeowWise. Advertising cookies are explained in our <a href=\"/privacy.html\">privacy policy</a>.</p><button type=\"button\" class=\"acc\">Accept</button><button type=\"button\" class=\"rej\">Reject</button>';"
-                   "d.querySelector('.acc').onclick=function(){set('granted')};d.querySelector('.rej').onclick=function(){set('denied')};document.body.appendChild(d);}"
-                   "var v=null;try{v=localStorage.getItem(K)}catch(e){}if(v==='granted')load();else if(v!=='denied')show();"
-                   "document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-consent-open]');if(t){e.preventDefault();show();}});})();</script>")
+    if not LEGAL_HOLD_NONESSENTIAL_TRACKING:
+        if CF_BEACON_TOKEN:
+            beacon = ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+                      f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script><!-- End Cloudflare Web Analytics -->")
+        if GA4_ID:
+            consent = ("<style>#mtm-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:999;max-width:560px;margin:0 auto;background:#fff;color:#222;border:2px solid #333;border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px rgba(0,0,0,.2);font-size:15px;line-height:1.4}"
+                       "#mtm-consent p{margin:0 0 8px}#mtm-consent button{font:inherit;padding:8px 14px;margin-right:8px;border-radius:8px;border:2px solid #333;cursor:pointer;background:#fff;color:#222}#mtm-consent .acc{background:#333;color:#fff}</style>"
+                       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+                       "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
+                       f"(function(){{var K='mtm-analytics-consent',ID='{GA4_ID}',L=0;"
+                       "function load(){if(L)return;L=1;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',ID,{page_location:location.origin+location.pathname});}"
+                       "function close(){var b=document.getElementById('mtm-consent');if(b)b.remove();}"
+                       "function set(v){try{localStorage.setItem(K,v)}catch(e){}close();if(v==='granted')load();else{gtag('consent','update',{analytics_storage:'denied'});document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){document.cookie=n+'=;Max-Age=0;path=/;domain=.'+location.hostname.replace(/^www\\./,'');document.cookie=n+'=;Max-Age=0;path=/';}});}}"
+                       "function show(){if(document.getElementById('mtm-consent'))return;var d=document.createElement('div');d.id='mtm-consent';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookie consent');"
+                       "d.innerHTML='<p>We would like to use Google Analytics cookies to understand how visitors use MeowWise. Advertising cookies are explained in our <a href=\"/privacy.html\">privacy policy</a>.</p><button type=\"button\" class=\"acc\">Accept</button><button type=\"button\" class=\"rej\">Reject</button>';"
+                       "d.querySelector('.acc').onclick=function(){set('granted')};d.querySelector('.rej').onclick=function(){set('denied')};document.body.appendChild(d);}"
+                       "var gpc=navigator.globalPrivacyControl===true;var v=null;try{v=localStorage.getItem(K)}catch(e){}"
+                       "if(gpc){set('denied')}else if(v==='granted')load();else if(v!=='denied')show();"
+                       "document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-consent-open]');if(t){e.preventDefault();show();}});})();</script>")
+    else:
+        # HTML comment preserves IDs for operators without loading any nonessential script.
+        consent = (f"<!-- LEGAL_HOLD_NONESSENTIAL_TRACKING: GA4_ID={GA4_ID} CF_BEACON_TOKEN={CF_BEACON_TOKEN} "
+                   "AdSense and personalized ads disabled sitewide. See _legal_hold/README.md -->")
     out = "\n".join(head) + "\n" + header + "\n" + "\n".join(main) + "\n" + footer + consent + beacon + "</body></html>\n"
     if slug != "404.html":
         out = fix_links(out, prefix)

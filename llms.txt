@@ -17,7 +17,7 @@ The content is general education, not veterinary advice.
 - [Cat glossary](https://meowwise.com/glossary.html): Plain English definitions of cat terms vets and breeders use: AAFCO statement, body condition score, CKD, FeLV, HCM, obligate carnivore, PKD, queen, taurine and more.
 
 ## Tools
-- [Toxic plant and household checker](https://meowwise.com/toxic-to-cats.html): Check 51 cut flowers, houseplants, garden plants, essential oils and household products for toxicity to cats. Lilies first: deadly even as pollen or vase water. (searchable table with a stable #anchor per item)
+- [Toxic plant and household checker](https://meowwise.com/toxic-to-cats.html): Check 51 cut flowers, houseplants, garden plants, essential oils and household products for toxicity to cats. Lilies first: deadly even as pollen or vase water. Safe verdicts are on hold. (searchable table with a stable #anchor per item)
 
 ## Blog
 - [Are cats left or right pawed?](https://meowwise.com/blog/are-cats-left-or-right-pawed.html): Most adult cats favor one paw for tricky tasks, but cats as a whole are not right pawed like people. In studies from Queen's University Belfast, female cats tended to use the right paw and male cats the left.
@@ -67,8 +67,8 @@ Free classroom resources (no sign up) with NGSS alignments, answer keys, a vocab
 - [About](https://meowwise.com/about.html): MeowWise is an independent cat information site. How our guides are researched, sourced, checked and updated.
 - [Contact](https://meowwise.com/contact.html): Contact the MeowWise team by email or with our contact form: corrections, questions about our cat guides and suggestions for new topics.
 - [Terms of Use](https://meowwise.com/terms.html): The terms for using MeowWise, a brand of Joshua Israel Ventures LLC: general information only, not veterinary advice, warranty disclaimer, liability limits and Florida law.
-- [Privacy](https://meowwise.com/privacy.html): MeowWise privacy: contact messages, analytics, and Google AdSense cookies from Google and other vendors. Opt out at adssettings.google.com.
+- [Privacy](https://meowwise.com/privacy.html): MeowWise privacy: child-directed games and classroom materials, contact messages, and current hold disabling GA4, AdSense and nonessential tracking.
 - [Disclaimer](https://meowwise.com/disclaimer.html): MeowWise disclaimer: general cat information only, no veterinarian client relationship, accuracy limits, and our advertising and affiliate disclosure.
-- [Editorial disclosure](https://meowwise.com/editorial-disclosure.html): How MeowWise researches cat guides, labels AI generated images, and keeps Google AdSense advertising separate from editorial content.
+- [Editorial disclosure](https://meowwise.com/editorial-disclosure.html): How MeowWise researches cat guides, labels AI generated images, and how advertising stays disabled or separate from editorial content.
 - [Photo credits](https://meowwise.com/photo-credits.html): Every cat photo on MeowWise with its source file, photographer and license. The 14 listed photos are CC0 public domain dedications from Wikimedia Commons, and the AI generated images are labelled separately.
 - [Image policy](https://meowwise.com/image-policy/): How MeowWise labels its AI generated images and real cat photos, and where each photo caption's Source link leads.
