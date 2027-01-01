@@ -1,0 +1,27 @@
+{
+  "scanned": [
+    "/",
+    "/toxic-to-cats.html",
+    "/privacy.html"
+  ],
+  "results": [
+    {
+      "page": "/",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "page": "/toxic-to-cats.html",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 2
+    },
+    {
+      "page": "/privacy.html",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    }
+  ]
+}
